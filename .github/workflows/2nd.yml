@@ -1,0 +1,19 @@
+name : secondtest
+on : 
+  push:
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name : upload code from git to ubuntu
+      uses: actions/checkout@v4
+    - name : install python on ubuntu
+      use : actions/setup-python@v4
+      with:
+        python-version : "3.14"
+    - name: run test
+      run : pytest
+    - name : printmessage
+      run : echo "deployed"
